@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
 import { ShieldCheck, Volume2, Table2, Copy, Check } from 'lucide-react';
-import { DICT, type Lang } from '../../i18n/dict';
+import { DICT, formatPrivacyMsg1, type Lang } from '../../i18n/dict';
+import type { ReleaseInfo } from '../../lib/release';
+import { useLatestRelease } from '../../lib/release-client';
 
 interface Props {
   lang: Lang;
+  initialRelease: ReleaseInfo;
 }
 
-export default function PrivacyOcrDemo({ lang }: Props) {
+export default function PrivacyOcrDemo({ lang, initialRelease }: Props) {
   const t = DICT[lang].privacyOcr;
+  const release = useLatestRelease(initialRelease, lang);
   const [tab, setTab] = useState<'privacy' | 'table'>('privacy');
   const [masked, setMasked] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -112,7 +116,7 @@ export default function PrivacyOcrDemo({ lang }: Props) {
                   <MaskLayer active={masked} />
                 </div>
                 <div className="mt-0.5 px-2.5 py-1.5 rounded-lg border text-[var(--ink)]" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--line)' }}>
-                  {t.msg1Text}
+                  {formatPrivacyMsg1(lang, release.tag)}
                 </div>
               </div>
             </div>

@@ -1,13 +1,16 @@
 ---
 import '../styles/global.css';
-import { DICT, type Lang } from '../i18n/dict';
+import { DICT, formatDocTitle, type Lang } from '../i18n/dict';
+import type { ReleaseInfo } from '../lib/release';
 
 interface Props {
   lang: Lang;
+  release: ReleaseInfo;
 }
 
-const { lang } = Astro.props;
+const { lang, release } = Astro.props;
 const t = DICT[lang];
+const title = formatDocTitle(lang, release.tag);
 ---
 
 <!DOCTYPE html>
@@ -15,7 +18,7 @@ const t = DICT[lang];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{t.docTitle}</title>
+    <title>{title}</title>
     <meta name="description" content={t.docDesc} />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <script is:inline>

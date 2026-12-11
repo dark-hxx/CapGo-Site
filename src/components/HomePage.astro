@@ -12,6 +12,7 @@ import AgentCliLab from './demos/AgentCliLab';
 import DownloadSection from './DownloadSection.astro';
 import Footer from './Footer.astro';
 import { DICT, type Lang } from '../i18n/dict';
+import { getBuildTimeRelease } from '../lib/release.server';
 
 interface Props {
   lang: Lang;
@@ -20,13 +21,14 @@ interface Props {
 const { lang } = Astro.props;
 const sec1 = DICT[lang].secCapture;
 const sec2 = DICT[lang].secMedia;
+const release = await getBuildTimeRelease();
 ---
 
-<BaseLayout lang={lang}>
-  <Navbar client:load lang={lang} />
+<BaseLayout lang={lang} release={release}>
+  <Navbar client:load lang={lang} initialRelease={release} />
 
   <main>
-    <HeroStage client:load lang={lang} />
+    <HeroStage client:load lang={lang} initialRelease={release} />
 
     <!-- Section 01: Core Capture, Annotations, OCR Redaction & Pin Shelf -->
     <section id="features" class="py-16 sm:py-20">
@@ -50,7 +52,7 @@ const sec2 = DICT[lang].secMedia;
           <!-- Asymmetric 7 : 5 Grid: Local Privacy/OCR + Top Pin Shelf -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div class="lg:col-span-7 min-w-0 flex">
-              <PrivacyOcrDemo client:visible lang={lang} />
+              <PrivacyOcrDemo client:visible lang={lang} initialRelease={release} />
             </div>
             <div class="lg:col-span-5 min-w-0 flex">
               <PinShelfDemo client:visible lang={lang} />
@@ -96,7 +98,7 @@ const sec2 = DICT[lang].secMedia;
     <AgentCliLab client:visible lang={lang} />
 
     <!-- Asymmetric Split Download Section -->
-    <DownloadSection lang={lang} />
+    <DownloadSection lang={lang} release={release} />
   </main>
 
   <Footer lang={lang} />

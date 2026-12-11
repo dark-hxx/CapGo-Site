@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Moon, Sun, Menu, X, Download, Github } from 'lucide-react';
 import { DICT, type Lang } from '../i18n/dict';
+import type { ReleaseInfo } from '../lib/release';
+import { useLatestRelease } from '../lib/release-client';
 
 interface Props {
   lang: Lang;
+  initialRelease: ReleaseInfo;
 }
 
-export default function Navbar({ lang }: Props) {
+export default function Navbar({ lang, initialRelease }: Props) {
   const t = DICT[lang].nav;
+  const release = useLatestRelease(initialRelease, lang);
   const [dark, setDark] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -44,7 +48,7 @@ export default function Navbar({ lang }: Props) {
           <img src="/logo.svg" alt="CapGo" className="w-7 h-7 rounded-lg" />
           <span className="font-extrabold text-[17px] tracking-tight text-[var(--ink)]">CapGo</span>
           <span className="hidden sm:inline-flex font-mono-code text-[11px] font-semibold px-1.5 py-0.5 rounded-md border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--muted)]">
-            v2.1.0
+            {release.tag}
           </span>
         </a>
 

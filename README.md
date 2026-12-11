@@ -1,6 +1,6 @@
 # CapGo Official Website
 
-Official product website for [CapGo](https://github.com/dark-hxx/CapGo) (`v2.1.0`) built with **Astro + React Islands + TypeScript + Tailwind CSS v4 + lucide-react**.
+Official product website for [CapGo](https://github.com/dark-hxx/CapGo) built with **Astro + React Islands + TypeScript + Tailwind CSS v4 + lucide-react**. Release versions, installer sizes, and download links automatically sync with the latest [GitHub Release](https://github.com/dark-hxx/CapGo/releases) via build-time fetching and silent client-side refresh.
 
 ## Features
 

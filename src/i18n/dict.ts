@@ -2,7 +2,7 @@ export type Lang = 'zh' | 'en';
 
 export const DICT = {
   zh: {
-    docTitle: 'CapGo v2.1.0 — 毫秒定格，原生之力 | Windows 极速截图、贴图架、录屏、OCR 与 AI Agent 工具',
+    docTitle: 'CapGo {tag} — 毫秒定格，原生之力 | Windows 极速截图、贴图架、录屏、OCR 与 AI Agent 工具',
     docDesc: '面向 Windows 10/11 的极速原生截图、顶部贴图架、录屏、本地 PP-OCRv6 译图与 AI Agent 视觉工具。C11 + x86-64 汇编打造，零运行库依赖。',
     nav: {
       features: '标注与贴图',
@@ -13,12 +13,12 @@ export const DICT = {
       freeDownload: '下载',
     },
     hero: {
-      badge: 'Windows 10/11 原生 · v2.1.0 · MIT 开源',
+      badge: 'Windows 10/11 原生 · {tag} · MIT 开源',
       titleLine1: '毫秒定格，',
       titleAccent: '原生之力。',
       subPrefix: '专为 Windows 打造的极速截图、顶部贴图架、录屏、本地 PP-OCRv6 译图与 AI Agent 视觉工具。按下',
       subSuffix: '即时响应，不拖慢系统。',
-      ctaSetup: '下载安装版 · 1.2 MB',
+      ctaSetup: '下载安装版 · {size}',
       ctaPortable: '便携与离线 OCR 版',
       ctaGithub: 'GitHub 源码',
       metrics: [
@@ -89,7 +89,7 @@ export const DICT = {
       toggleRaw: '看原图',
       chatTitle: '研发项目同步群 (18)',
       msg1Sender: '研发 · 林晓',
-      msg1Text: 'v2.1.0 安装包已上传，重点测下首帧延迟。',
+      msg1Text: '{tag} 安装包已上传，重点测下首帧延迟。',
       msg2Sender: '测试 · 周航',
       msg3Sender: '运营 · 陈默',
       msg3Pre: '外联请联系 ',
@@ -222,9 +222,9 @@ export const DICT = {
       ],
     },
     download: {
-      eyebrow: 'RELEASE · V2.1.0',
+      eyebrow: 'RELEASE · {TAG}',
       title: '开启毫秒级 Windows 截图体验',
-      sub: '纯 C11 与 x86-64 汇编打造，没有运行库负担，安装版仅约 1.2 MB。',
+      sub: '纯 C11 与 x86-64 汇编打造，没有运行库负担，安装版仅约 {size}。',
       specs: [
         '适用 Windows 10 / 11 (x64) 桌面与多屏高 DPI',
         '8 种界面语言 · 明亮 / 深色 / 跟随系统主题',
@@ -233,27 +233,24 @@ export const DICT = {
       btnDownload: '下载',
       cards: [
         {
-          badge: '推荐 · ~1.2 MB',
+          assetKey: 'setup',
+          badge: '推荐 · ~{size}',
           name: '安装版 Setup',
           desc: '自动配置快捷方式、开机自启与全局热键，支持应用内平滑检查更新。',
-          file: 'CapGo_win_setup_amd64.exe',
-          url: 'https://github.com/dark-hxx/CapGo/releases/latest/download/CapGo_win_setup_amd64.exe',
           featured: true,
         },
         {
+          assetKey: 'portable',
           badge: '绿色免安装',
           name: '便携单文件版 Portable',
           desc: '单文件即开即用，不写注册表，可随时在首选项按需下载 OCR 模块。',
-          file: 'CapGo_2.1.0_portable_x64.exe',
-          url: 'https://github.com/dark-hxx/CapGo/releases/latest/download/CapGo_2.1.0_portable_x64.exe',
           featured: false,
         },
         {
+          assetKey: 'portableOcr',
           badge: '开箱离线识字',
           name: '便携完整版 (含本地 OCR)',
           desc: '内置 PP-OCRv6 Tiny 与段落排版模型，完全断网也能识字与隐私打码。',
-          file: 'CapGo_2.1.0_portable_with_OCR_x64.exe',
-          url: 'https://github.com/dark-hxx/CapGo/releases/latest/download/CapGo_2.1.0_portable_with_OCR_x64.exe',
           featured: false,
         },
       ],
@@ -270,7 +267,7 @@ export const DICT = {
   },
 
   en: {
-    docTitle: 'CapGo v2.1.0 — Instant Capture. Native Craft. | Windows Screenshot, Pin Shelf, OCR & AI Agent',
+    docTitle: 'CapGo {tag} — Instant Capture. Native Craft. | Windows Screenshot, Pin Shelf, OCR & AI Agent',
     docDesc: 'Ultra-lightweight native Windows 10/11 screenshot, top Pin Shelf, screen recording, local PP-OCRv6 translation, and AI Agent vision tool in C11 & x86-64 assembly.',
     nav: {
       features: 'Annotate & Pin',
@@ -281,12 +278,12 @@ export const DICT = {
       freeDownload: 'Download',
     },
     hero: {
-      badge: 'Windows 10/11 Native · v2.1.0 · MIT',
+      badge: 'Windows 10/11 Native · {tag} · MIT',
       titleLine1: 'Instant Capture.',
       titleAccent: 'Native Craft.',
       subPrefix: 'Ultra-lightweight native Windows screenshot, top Pin Shelf, recording, offline PP-OCRv6 translation, and AI Agent CLI. Press',
       subSuffix: 'for zero-lag capture.',
-      ctaSetup: 'Download Setup · 1.2 MB',
+      ctaSetup: 'Download Setup · {size}',
       ctaPortable: 'Portable & Offline OCR',
       ctaGithub: 'GitHub',
       metrics: [
@@ -357,7 +354,7 @@ export const DICT = {
       toggleRaw: 'Original',
       chatTitle: 'Release Sync Chat (18)',
       msg1Sender: 'Eng · Alice Lin',
-      msg1Text: 'v2.1.0 setup is uploaded — please check capture latency.',
+      msg1Text: '{tag} setup is uploaded — please check capture latency.',
       msg2Sender: 'QA · Bob Zhou',
       msg3Sender: 'Ops · Carol Chen',
       msg3Pre: 'Reach ',
@@ -490,9 +487,9 @@ export const DICT = {
       ],
     },
     download: {
-      eyebrow: 'RELEASE · V2.1.0',
+      eyebrow: 'RELEASE · {TAG}',
       title: 'Bring Windows Screenshots Back to Instant Speed',
-      sub: 'Crafted in C11 & x86-64 assembly with zero CRT baggage — just ~1.2 MB for the complete installer.',
+      sub: 'Crafted in C11 & x86-64 assembly with zero CRT baggage — just ~{size} for the complete installer.',
       specs: [
         'Windows 10 / 11 (x64) across mixed-DPI multi-monitor setups',
         '8 UI Languages with Light, Dark & System theme following',
@@ -501,27 +498,24 @@ export const DICT = {
       btnDownload: 'Download',
       cards: [
         {
-          badge: 'Recommended · ~1.2 MB',
+          assetKey: 'setup',
+          badge: 'Recommended · ~{size}',
           name: 'Setup Installer',
           desc: 'Sets up shortcuts, autostart, and global hotkeys with built-in update checks.',
-          file: 'CapGo_win_setup_amd64.exe',
-          url: 'https://github.com/dark-hxx/CapGo/releases/latest/download/CapGo_win_setup_amd64.exe',
           featured: true,
         },
         {
+          assetKey: 'portable',
           badge: 'Portable Single File',
           name: 'Portable Edition',
           desc: 'Runs standalone without touching the registry. Download OCR on demand in Settings.',
-          file: 'CapGo_2.1.0_portable_x64.exe',
-          url: 'https://github.com/dark-hxx/CapGo/releases/latest/download/CapGo_2.1.0_portable_x64.exe',
           featured: false,
         },
         {
+          assetKey: 'portableOcr',
           badge: 'Bundled PP-OCRv6',
           name: 'Portable + Offline OCR',
           desc: 'Pre-packaged with PP-OCRv6 Tiny and layout weights for 100% offline OCR & redaction.',
-          file: 'CapGo_2.1.0_portable_with_OCR_x64.exe',
-          url: 'https://github.com/dark-hxx/CapGo/releases/latest/download/CapGo_2.1.0_portable_with_OCR_x64.exe',
           featured: false,
         },
       ],
@@ -537,3 +531,31 @@ export const DICT = {
     },
   },
 } as const;
+
+export function formatDocTitle(lang: Lang, tag: string): string {
+  return DICT[lang].docTitle.replace('{tag}', tag);
+}
+
+export function formatHeroBadge(lang: Lang, tag: string): string {
+  return DICT[lang].hero.badge.replace('{tag}', tag);
+}
+
+export function formatCtaSetup(lang: Lang, size: string): string {
+  return DICT[lang].hero.ctaSetup.replace('{size}', size);
+}
+
+export function formatPrivacyMsg1(lang: Lang, tag: string): string {
+  return DICT[lang].privacyOcr.msg1Text.replace('{tag}', tag);
+}
+
+export function formatDownloadEyebrow(lang: Lang, tag: string): string {
+  return DICT[lang].download.eyebrow.replace('{TAG}', tag.toUpperCase());
+}
+
+export function formatDownloadSub(lang: Lang, size: string): string {
+  return DICT[lang].download.sub.replace('{size}', size);
+}
+
+export function formatSetupBadge(lang: Lang, size: string): string {
+  return DICT[lang].download.cards[0].badge.replace('{size}', size);
+}

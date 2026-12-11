@@ -12,17 +12,22 @@ import {
   FileImage,
   Check,
 } from 'lucide-react';
-import { DICT, type Lang } from '../i18n/dict';
+import { DICT, formatCtaSetup, formatHeroBadge, type Lang } from '../i18n/dict';
+import { formatSizeMB, type ReleaseInfo } from '../lib/release';
+import { useLatestRelease } from '../lib/release-client';
 
 interface Props {
   lang: Lang;
+  initialRelease: ReleaseInfo;
 }
 
 type StudioTab = 'capture' | 'shelf' | 'cli';
 
-export default function HeroStage({ lang }: Props) {
+export default function HeroStage({ lang, initialRelease }: Props) {
   const t = DICT[lang].hero;
   const shelfCards = DICT[lang].pinShelf.cards;
+  const release = useLatestRelease(initialRelease, lang);
+  const setupSize = formatSizeMB(release.setup.sizeBytes);
   const [tab, setTab] = useState<StudioTab>('capture');
   const [capMasked, setCapMasked] = useState(true);
   const [shelfIdx, setShelfIdx] = useState(0);
@@ -58,7 +63,7 @@ export default function HeroStage({ lang }: Props) {
               style={{ backgroundColor: 'var(--bg-elev)', borderColor: 'var(--line)' }}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span>{t.badge}</span>
+              <span>{formatHeroBadge(lang, release.tag)}</span>
             </div>
 
             <h1 className="mt-6 text-4xl sm:text-5xl xl:text-[52px] font-extrabold tracking-tight leading-[1.12] text-[var(--ink)]">
@@ -73,12 +78,12 @@ export default function HeroStage({ lang }: Props) {
             {/* Primary & Secondary CTAs */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
-                href="https://github.com/dark-hxx/CapGo/releases/latest/download/CapGo_win_setup_amd64.exe"
+                href={release.setup.url}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white shadow-sm hover:opacity-95 transition-opacity"
                 style={{ backgroundColor: 'var(--brand)' }}
               >
                 <Download className="w-4 h-4" />
-                <span>{t.ctaSetup}</span>
+                <span>{formatCtaSetup(lang, setupSize)}</span>
               </a>
 
               <a
@@ -346,7 +351,7 @@ export default function HeroStage({ lang }: Props) {
                         <div className="flex items-center gap-2">
                           <span className="w-6 h-6 rounded-md bg-slate-700 border border-dashed border-blue-400 shrink-0" />
                           <div className="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 flex-1">
-                            v2.1.0 build ready
+                            {release.tag} build ready
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
