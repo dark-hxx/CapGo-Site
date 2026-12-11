@@ -1,0 +1,28 @@
+---
+import { DICT, type Lang } from '../i18n/dict';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = DICT[lang].footer;
+---
+
+<footer class="border-t py-8" style="border-color: var(--line); background-color: var(--bg);">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[var(--muted)]">
+    <div class="flex items-center gap-2.5">
+      <img src="/logo.svg" alt="CapGo" class="w-5 h-5 rounded-md" />
+      <span>{t.copy}</span>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-5">
+      <a href="https://github.com/dark-hxx/CapGo/blob/main/FEATURES.md" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--brand)]">{t.features}</a>
+      <a href="https://github.com/dark-hxx/CapGo/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--brand)]">{t.changelog}</a>
+      <a href="https://github.com/dark-hxx/CapGo/blob/main/docs/translation.md" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--brand)]">{t.translateDoc}</a>
+      <a href="https://github.com/dark-hxx/CapGo/blob/main/docs/agent-cli.md" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--brand)]">{t.agentDoc}</a>
+      <a href="https://github.com/dark-hxx/CapGo/releases" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--brand)]">Releases</a>
+      <a href="https://github.com/MrTangLuyao/sniplite" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--brand)]">{t.origin}</a>
+    </div>
+  </div>
+</footer>

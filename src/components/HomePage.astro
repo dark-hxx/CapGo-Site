@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from './Navbar';
+import HeroStage from './HeroStage';
+import AnnotatePlayground from './demos/AnnotatePlayground';
+import PinShelfDemo from './demos/PinShelfDemo';
+import PrivacyOcrDemo from './demos/PrivacyOcrDemo';
+import TranslateDemo from './demos/TranslateDemo';
+import ScrollDemo from './demos/ScrollDemo';
+import RecordRulerDemo from './demos/RecordRulerDemo';
+import AgentCliLab from './demos/AgentCliLab';
+import DownloadSection from './DownloadSection.astro';
+import Footer from './Footer.astro';
+import { DICT, type Lang } from '../i18n/dict';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const sec1 = DICT[lang].secCapture;
+const sec2 = DICT[lang].secMedia;
+---
+
+<BaseLayout lang={lang}>
+  <Navbar client:load lang={lang} />
+
+  <main>
+    <HeroStage client:load lang={lang} />
+
+    <!-- Section 01: Core Capture, Annotations, OCR Redaction & Pin Shelf -->
+    <section id="features" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <div class="font-mono-code text-xs font-bold tracking-wider uppercase text-[var(--brand)]">
+            {sec1.eyebrow}
+          </div>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
+            {sec1.title}
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed">
+            {sec1.sub}
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-6">
+          <!-- 12-col Full Width: Interactive Annotation Playground -->
+          <AnnotatePlayground client:visible lang={lang} />
+
+          <!-- Asymmetric 7 : 5 Grid: Local Privacy/OCR + Top Pin Shelf -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 min-w-0 flex">
+              <PrivacyOcrDemo client:visible lang={lang} />
+            </div>
+            <div class="lg:col-span-5 min-w-0 flex">
+              <PinShelfDemo client:visible lang={lang} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Scroll Stitching, Native Recording & In-Place Translation -->
+    <section id="scroll-record" class="pb-16 sm:pb-20 pt-14 sm:pt-16 border-t" style="border-color: var(--line);">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <div class="font-mono-code text-xs font-bold tracking-wider uppercase text-[var(--brand)]">
+            {sec2.eyebrow}
+          </div>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
+            {sec2.title}
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed">
+            {sec2.sub}
+          </p>
+        </div>
+
+        <!-- Asymmetric 5 : 7 Grid: Scroll Capture + Screen Recording & Ruler -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-5 min-w-0 flex">
+            <ScrollDemo client:visible lang={lang} />
+          </div>
+          <div class="lg:col-span-7 min-w-0 flex">
+            <RecordRulerDemo client:visible lang={lang} />
+          </div>
+        </div>
+
+        <!-- 12-col Full Width: In-Place Image Translation -->
+        <div class="mt-6">
+          <TranslateDemo client:visible lang={lang} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Bleed Obsidian Band: AI Agent & CapGo.com CLI -->
+    <AgentCliLab client:visible lang={lang} />
+
+    <!-- Asymmetric Split Download Section -->
+    <DownloadSection lang={lang} />
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>
